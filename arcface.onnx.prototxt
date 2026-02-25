@@ -1,0 +1,2778 @@
+ir_version: 4
+producer_name: "pytorch"
+producer_version: "1.3"
+model_version: 0
+graph {
+  name: "torch-jit-export"
+  node {
+    input: "input.1"
+    input: "conv1.weight"
+    output: "182"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "182"
+    input: "bn1.weight"
+    input: "bn1.bias"
+    input: "bn1.running_mean"
+    input: "bn1.running_var"
+    output: "183"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "prelu.weight"
+    output: "184"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "183"
+    input: "184"
+    output: "185"
+    op_type: "PRelu"
+  }
+  node {
+    input: "185"
+    output: "186"
+    op_type: "MaxPool"
+    attribute {
+      name: "ceil_mode"
+      i: 0
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 2
+      ints: 2
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 0
+      ints: 0
+      ints: 0
+      ints: 0
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 2
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "186"
+    input: "layer1.0.bn0.weight"
+    input: "layer1.0.bn0.bias"
+    input: "layer1.0.bn0.running_mean"
+    input: "layer1.0.bn0.running_var"
+    output: "187"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "187"
+    input: "layer1.0.conv1.weight"
+    output: "188"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "188"
+    input: "layer1.0.bn1.weight"
+    input: "layer1.0.bn1.bias"
+    input: "layer1.0.bn1.running_mean"
+    input: "layer1.0.bn1.running_var"
+    output: "189"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "layer1.0.prelu.weight"
+    output: "190"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "189"
+    input: "190"
+    output: "191"
+    op_type: "PRelu"
+  }
+  node {
+    input: "191"
+    input: "layer1.0.conv2.weight"
+    output: "192"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "192"
+    input: "layer1.0.bn2.weight"
+    input: "layer1.0.bn2.bias"
+    input: "layer1.0.bn2.running_mean"
+    input: "layer1.0.bn2.running_var"
+    output: "193"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "193"
+    input: "186"
+    output: "194"
+    op_type: "Add"
+  }
+  node {
+    input: "layer1.0.prelu.weight"
+    output: "195"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "194"
+    input: "195"
+    output: "196"
+    op_type: "PRelu"
+  }
+  node {
+    input: "196"
+    input: "layer1.1.bn0.weight"
+    input: "layer1.1.bn0.bias"
+    input: "layer1.1.bn0.running_mean"
+    input: "layer1.1.bn0.running_var"
+    output: "197"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "197"
+    input: "layer1.1.conv1.weight"
+    output: "198"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "198"
+    input: "layer1.1.bn1.weight"
+    input: "layer1.1.bn1.bias"
+    input: "layer1.1.bn1.running_mean"
+    input: "layer1.1.bn1.running_var"
+    output: "199"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "layer1.1.prelu.weight"
+    output: "200"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "199"
+    input: "200"
+    output: "201"
+    op_type: "PRelu"
+  }
+  node {
+    input: "201"
+    input: "layer1.1.conv2.weight"
+    output: "202"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "202"
+    input: "layer1.1.bn2.weight"
+    input: "layer1.1.bn2.bias"
+    input: "layer1.1.bn2.running_mean"
+    input: "layer1.1.bn2.running_var"
+    output: "203"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "203"
+    input: "196"
+    output: "204"
+    op_type: "Add"
+  }
+  node {
+    input: "layer1.1.prelu.weight"
+    output: "205"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "204"
+    input: "205"
+    output: "206"
+    op_type: "PRelu"
+  }
+  node {
+    input: "206"
+    input: "layer2.0.bn0.weight"
+    input: "layer2.0.bn0.bias"
+    input: "layer2.0.bn0.running_mean"
+    input: "layer2.0.bn0.running_var"
+    output: "207"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "207"
+    input: "layer2.0.conv1.weight"
+    output: "208"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "208"
+    input: "layer2.0.bn1.weight"
+    input: "layer2.0.bn1.bias"
+    input: "layer2.0.bn1.running_mean"
+    input: "layer2.0.bn1.running_var"
+    output: "209"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "layer2.0.prelu.weight"
+    output: "210"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "209"
+    input: "210"
+    output: "211"
+    op_type: "PRelu"
+  }
+  node {
+    input: "211"
+    input: "layer2.0.conv2.weight"
+    output: "212"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 2
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "212"
+    input: "layer2.0.bn2.weight"
+    input: "layer2.0.bn2.bias"
+    input: "layer2.0.bn2.running_mean"
+    input: "layer2.0.bn2.running_var"
+    output: "213"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "206"
+    input: "layer2.0.downsample.0.weight"
+    output: "214"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 0
+      ints: 0
+      ints: 0
+      ints: 0
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 2
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "214"
+    input: "layer2.0.downsample.1.weight"
+    input: "layer2.0.downsample.1.bias"
+    input: "layer2.0.downsample.1.running_mean"
+    input: "layer2.0.downsample.1.running_var"
+    output: "215"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "213"
+    input: "215"
+    output: "216"
+    op_type: "Add"
+  }
+  node {
+    input: "layer2.0.prelu.weight"
+    output: "217"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "216"
+    input: "217"
+    output: "218"
+    op_type: "PRelu"
+  }
+  node {
+    input: "218"
+    input: "layer2.1.bn0.weight"
+    input: "layer2.1.bn0.bias"
+    input: "layer2.1.bn0.running_mean"
+    input: "layer2.1.bn0.running_var"
+    output: "219"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "219"
+    input: "layer2.1.conv1.weight"
+    output: "220"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "220"
+    input: "layer2.1.bn1.weight"
+    input: "layer2.1.bn1.bias"
+    input: "layer2.1.bn1.running_mean"
+    input: "layer2.1.bn1.running_var"
+    output: "221"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "layer2.1.prelu.weight"
+    output: "222"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "221"
+    input: "222"
+    output: "223"
+    op_type: "PRelu"
+  }
+  node {
+    input: "223"
+    input: "layer2.1.conv2.weight"
+    output: "224"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "224"
+    input: "layer2.1.bn2.weight"
+    input: "layer2.1.bn2.bias"
+    input: "layer2.1.bn2.running_mean"
+    input: "layer2.1.bn2.running_var"
+    output: "225"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "225"
+    input: "218"
+    output: "226"
+    op_type: "Add"
+  }
+  node {
+    input: "layer2.1.prelu.weight"
+    output: "227"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "226"
+    input: "227"
+    output: "228"
+    op_type: "PRelu"
+  }
+  node {
+    input: "228"
+    input: "layer3.0.bn0.weight"
+    input: "layer3.0.bn0.bias"
+    input: "layer3.0.bn0.running_mean"
+    input: "layer3.0.bn0.running_var"
+    output: "229"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "229"
+    input: "layer3.0.conv1.weight"
+    output: "230"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "230"
+    input: "layer3.0.bn1.weight"
+    input: "layer3.0.bn1.bias"
+    input: "layer3.0.bn1.running_mean"
+    input: "layer3.0.bn1.running_var"
+    output: "231"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "layer3.0.prelu.weight"
+    output: "232"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "231"
+    input: "232"
+    output: "233"
+    op_type: "PRelu"
+  }
+  node {
+    input: "233"
+    input: "layer3.0.conv2.weight"
+    output: "234"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 2
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "234"
+    input: "layer3.0.bn2.weight"
+    input: "layer3.0.bn2.bias"
+    input: "layer3.0.bn2.running_mean"
+    input: "layer3.0.bn2.running_var"
+    output: "235"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "228"
+    input: "layer3.0.downsample.0.weight"
+    output: "236"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 0
+      ints: 0
+      ints: 0
+      ints: 0
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 2
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "236"
+    input: "layer3.0.downsample.1.weight"
+    input: "layer3.0.downsample.1.bias"
+    input: "layer3.0.downsample.1.running_mean"
+    input: "layer3.0.downsample.1.running_var"
+    output: "237"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "235"
+    input: "237"
+    output: "238"
+    op_type: "Add"
+  }
+  node {
+    input: "layer3.0.prelu.weight"
+    output: "239"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "238"
+    input: "239"
+    output: "240"
+    op_type: "PRelu"
+  }
+  node {
+    input: "240"
+    input: "layer3.1.bn0.weight"
+    input: "layer3.1.bn0.bias"
+    input: "layer3.1.bn0.running_mean"
+    input: "layer3.1.bn0.running_var"
+    output: "241"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "241"
+    input: "layer3.1.conv1.weight"
+    output: "242"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "242"
+    input: "layer3.1.bn1.weight"
+    input: "layer3.1.bn1.bias"
+    input: "layer3.1.bn1.running_mean"
+    input: "layer3.1.bn1.running_var"
+    output: "243"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "layer3.1.prelu.weight"
+    output: "244"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "243"
+    input: "244"
+    output: "245"
+    op_type: "PRelu"
+  }
+  node {
+    input: "245"
+    input: "layer3.1.conv2.weight"
+    output: "246"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "246"
+    input: "layer3.1.bn2.weight"
+    input: "layer3.1.bn2.bias"
+    input: "layer3.1.bn2.running_mean"
+    input: "layer3.1.bn2.running_var"
+    output: "247"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "247"
+    input: "240"
+    output: "248"
+    op_type: "Add"
+  }
+  node {
+    input: "layer3.1.prelu.weight"
+    output: "249"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "248"
+    input: "249"
+    output: "250"
+    op_type: "PRelu"
+  }
+  node {
+    input: "250"
+    input: "layer4.0.bn0.weight"
+    input: "layer4.0.bn0.bias"
+    input: "layer4.0.bn0.running_mean"
+    input: "layer4.0.bn0.running_var"
+    output: "251"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "251"
+    input: "layer4.0.conv1.weight"
+    output: "252"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "252"
+    input: "layer4.0.bn1.weight"
+    input: "layer4.0.bn1.bias"
+    input: "layer4.0.bn1.running_mean"
+    input: "layer4.0.bn1.running_var"
+    output: "253"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "layer4.0.prelu.weight"
+    output: "254"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "253"
+    input: "254"
+    output: "255"
+    op_type: "PRelu"
+  }
+  node {
+    input: "255"
+    input: "layer4.0.conv2.weight"
+    output: "256"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 2
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "256"
+    input: "layer4.0.bn2.weight"
+    input: "layer4.0.bn2.bias"
+    input: "layer4.0.bn2.running_mean"
+    input: "layer4.0.bn2.running_var"
+    output: "257"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "250"
+    input: "layer4.0.downsample.0.weight"
+    output: "258"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 0
+      ints: 0
+      ints: 0
+      ints: 0
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 2
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "258"
+    input: "layer4.0.downsample.1.weight"
+    input: "layer4.0.downsample.1.bias"
+    input: "layer4.0.downsample.1.running_mean"
+    input: "layer4.0.downsample.1.running_var"
+    output: "259"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "257"
+    input: "259"
+    output: "260"
+    op_type: "Add"
+  }
+  node {
+    input: "layer4.0.prelu.weight"
+    output: "261"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "260"
+    input: "261"
+    output: "262"
+    op_type: "PRelu"
+  }
+  node {
+    input: "262"
+    input: "layer4.1.bn0.weight"
+    input: "layer4.1.bn0.bias"
+    input: "layer4.1.bn0.running_mean"
+    input: "layer4.1.bn0.running_var"
+    output: "263"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "263"
+    input: "layer4.1.conv1.weight"
+    output: "264"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "264"
+    input: "layer4.1.bn1.weight"
+    input: "layer4.1.bn1.bias"
+    input: "layer4.1.bn1.running_mean"
+    input: "layer4.1.bn1.running_var"
+    output: "265"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "layer4.1.prelu.weight"
+    output: "266"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "265"
+    input: "266"
+    output: "267"
+    op_type: "PRelu"
+  }
+  node {
+    input: "267"
+    input: "layer4.1.conv2.weight"
+    output: "268"
+    op_type: "Conv"
+    attribute {
+      name: "dilations"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "group"
+      i: 1
+      type: INT
+    }
+    attribute {
+      name: "kernel_shape"
+      ints: 3
+      ints: 3
+      type: INTS
+    }
+    attribute {
+      name: "pads"
+      ints: 1
+      ints: 1
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+    attribute {
+      name: "strides"
+      ints: 1
+      ints: 1
+      type: INTS
+    }
+  }
+  node {
+    input: "268"
+    input: "layer4.1.bn2.weight"
+    input: "layer4.1.bn2.bias"
+    input: "layer4.1.bn2.running_mean"
+    input: "layer4.1.bn2.running_var"
+    output: "269"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "269"
+    input: "262"
+    output: "270"
+    op_type: "Add"
+  }
+  node {
+    input: "layer4.1.prelu.weight"
+    output: "271"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 1
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "270"
+    input: "271"
+    output: "272"
+    op_type: "PRelu"
+  }
+  node {
+    input: "272"
+    input: "bn4.weight"
+    input: "bn4.bias"
+    input: "bn4.running_mean"
+    input: "bn4.running_var"
+    output: "273"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    output: "274"
+    op_type: "Constant"
+    attribute {
+      name: "value"
+      t {
+        data_type: 7
+      }
+      type: TENSOR
+    }
+  }
+  node {
+    input: "273"
+    output: "275"
+    op_type: "Shape"
+  }
+  node {
+    input: "275"
+    input: "274"
+    output: "276"
+    op_type: "Gather"
+    attribute {
+      name: "axis"
+      i: 0
+      type: INT
+    }
+  }
+  node {
+    output: "277"
+    op_type: "Constant"
+    attribute {
+      name: "value"
+      t {
+        data_type: 7
+      }
+      type: TENSOR
+    }
+  }
+  node {
+    input: "276"
+    output: "278"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 0
+      type: INTS
+    }
+  }
+  node {
+    input: "277"
+    output: "279"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 0
+      type: INTS
+    }
+  }
+  node {
+    input: "278"
+    input: "279"
+    output: "280"
+    op_type: "Concat"
+    attribute {
+      name: "axis"
+      i: 0
+      type: INT
+    }
+  }
+  node {
+    input: "273"
+    input: "280"
+    output: "281"
+    op_type: "Reshape"
+  }
+  node {
+    input: "281"
+    input: "fc5.weight"
+    input: "fc5.bias"
+    output: "282"
+    op_type: "Gemm"
+    attribute {
+      name: "alpha"
+      f: 1.0
+      type: FLOAT
+    }
+    attribute {
+      name: "beta"
+      f: 1.0
+      type: FLOAT
+    }
+    attribute {
+      name: "transB"
+      i: 1
+      type: INT
+    }
+  }
+  node {
+    input: "282"
+    output: "283"
+    op_type: "Unsqueeze"
+    attribute {
+      name: "axes"
+      ints: 2
+      type: INTS
+    }
+  }
+  node {
+    input: "283"
+    input: "bn5.weight"
+    input: "bn5.bias"
+    input: "bn5.running_mean"
+    input: "bn5.running_var"
+    output: "284"
+    op_type: "BatchNormalization"
+    attribute {
+      name: "epsilon"
+      f: 9.999999747378752e-06
+      type: FLOAT
+    }
+    attribute {
+      name: "momentum"
+      f: 0.8999999761581421
+      type: FLOAT
+    }
+  }
+  node {
+    input: "284"
+    output: "285"
+    op_type: "Squeeze"
+    attribute {
+      name: "axes"
+      ints: 2
+      type: INTS
+    }
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "bn1.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "bn1.num_batches_tracked"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "bn1.running_mean"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "bn1.running_var"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "bn1.weight"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "bn4.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "bn4.num_batches_tracked"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "bn4.running_mean"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "bn4.running_var"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "bn4.weight"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "bn5.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "bn5.num_batches_tracked"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "bn5.running_mean"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "bn5.running_var"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "bn5.weight"
+  }
+  initializer {
+      dims: 64
+      dims: 1
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "conv1.weight"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "fc5.bias"
+  }
+  initializer {
+      dims: 512
+      dims: 32768
+      data_type: 1
+      name: "fc5.weight"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.0.bn0.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer1.0.bn0.num_batches_tracked"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.0.bn0.running_mean"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.0.bn0.running_var"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.0.bn0.weight"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.0.bn1.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer1.0.bn1.num_batches_tracked"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.0.bn1.running_mean"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.0.bn1.running_var"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.0.bn1.weight"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.0.bn2.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer1.0.bn2.num_batches_tracked"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.0.bn2.running_mean"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.0.bn2.running_var"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.0.bn2.weight"
+  }
+  initializer {
+      dims: 64
+      dims: 64
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer1.0.conv1.weight"
+  }
+  initializer {
+      dims: 64
+      dims: 64
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer1.0.conv2.weight"
+  }
+  initializer {
+      dims: 1
+      data_type: 1
+      name: "layer1.0.prelu.weight"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.1.bn0.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer1.1.bn0.num_batches_tracked"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.1.bn0.running_mean"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.1.bn0.running_var"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.1.bn0.weight"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.1.bn1.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer1.1.bn1.num_batches_tracked"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.1.bn1.running_mean"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.1.bn1.running_var"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.1.bn1.weight"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.1.bn2.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer1.1.bn2.num_batches_tracked"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.1.bn2.running_mean"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.1.bn2.running_var"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer1.1.bn2.weight"
+  }
+  initializer {
+      dims: 64
+      dims: 64
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer1.1.conv1.weight"
+  }
+  initializer {
+      dims: 64
+      dims: 64
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer1.1.conv2.weight"
+  }
+  initializer {
+      dims: 1
+      data_type: 1
+      name: "layer1.1.prelu.weight"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer2.0.bn0.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer2.0.bn0.num_batches_tracked"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer2.0.bn0.running_mean"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer2.0.bn0.running_var"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer2.0.bn0.weight"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer2.0.bn1.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer2.0.bn1.num_batches_tracked"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer2.0.bn1.running_mean"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer2.0.bn1.running_var"
+  }
+  initializer {
+      dims: 64
+      data_type: 1
+      name: "layer2.0.bn1.weight"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.0.bn2.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer2.0.bn2.num_batches_tracked"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.0.bn2.running_mean"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.0.bn2.running_var"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.0.bn2.weight"
+  }
+  initializer {
+      dims: 64
+      dims: 64
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer2.0.conv1.weight"
+  }
+  initializer {
+      dims: 128
+      dims: 64
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer2.0.conv2.weight"
+  }
+  initializer {
+      dims: 128
+      dims: 64
+      dims: 1
+      dims: 1
+      data_type: 1
+      name: "layer2.0.downsample.0.weight"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.0.downsample.1.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer2.0.downsample.1.num_batches_tracked"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.0.downsample.1.running_mean"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.0.downsample.1.running_var"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.0.downsample.1.weight"
+  }
+  initializer {
+      dims: 1
+      data_type: 1
+      name: "layer2.0.prelu.weight"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.1.bn0.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer2.1.bn0.num_batches_tracked"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.1.bn0.running_mean"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.1.bn0.running_var"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.1.bn0.weight"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.1.bn1.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer2.1.bn1.num_batches_tracked"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.1.bn1.running_mean"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.1.bn1.running_var"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.1.bn1.weight"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.1.bn2.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer2.1.bn2.num_batches_tracked"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.1.bn2.running_mean"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.1.bn2.running_var"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer2.1.bn2.weight"
+  }
+  initializer {
+      dims: 128
+      dims: 128
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer2.1.conv1.weight"
+  }
+  initializer {
+      dims: 128
+      dims: 128
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer2.1.conv2.weight"
+  }
+  initializer {
+      dims: 1
+      data_type: 1
+      name: "layer2.1.prelu.weight"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer3.0.bn0.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer3.0.bn0.num_batches_tracked"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer3.0.bn0.running_mean"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer3.0.bn0.running_var"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer3.0.bn0.weight"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer3.0.bn1.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer3.0.bn1.num_batches_tracked"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer3.0.bn1.running_mean"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer3.0.bn1.running_var"
+  }
+  initializer {
+      dims: 128
+      data_type: 1
+      name: "layer3.0.bn1.weight"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.0.bn2.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer3.0.bn2.num_batches_tracked"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.0.bn2.running_mean"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.0.bn2.running_var"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.0.bn2.weight"
+  }
+  initializer {
+      dims: 128
+      dims: 128
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer3.0.conv1.weight"
+  }
+  initializer {
+      dims: 256
+      dims: 128
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer3.0.conv2.weight"
+  }
+  initializer {
+      dims: 256
+      dims: 128
+      dims: 1
+      dims: 1
+      data_type: 1
+      name: "layer3.0.downsample.0.weight"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.0.downsample.1.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer3.0.downsample.1.num_batches_tracked"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.0.downsample.1.running_mean"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.0.downsample.1.running_var"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.0.downsample.1.weight"
+  }
+  initializer {
+      dims: 1
+      data_type: 1
+      name: "layer3.0.prelu.weight"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.1.bn0.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer3.1.bn0.num_batches_tracked"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.1.bn0.running_mean"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.1.bn0.running_var"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.1.bn0.weight"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.1.bn1.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer3.1.bn1.num_batches_tracked"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.1.bn1.running_mean"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.1.bn1.running_var"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.1.bn1.weight"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.1.bn2.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer3.1.bn2.num_batches_tracked"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.1.bn2.running_mean"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.1.bn2.running_var"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer3.1.bn2.weight"
+  }
+  initializer {
+      dims: 256
+      dims: 256
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer3.1.conv1.weight"
+  }
+  initializer {
+      dims: 256
+      dims: 256
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer3.1.conv2.weight"
+  }
+  initializer {
+      dims: 1
+      data_type: 1
+      name: "layer3.1.prelu.weight"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer4.0.bn0.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer4.0.bn0.num_batches_tracked"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer4.0.bn0.running_mean"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer4.0.bn0.running_var"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer4.0.bn0.weight"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer4.0.bn1.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer4.0.bn1.num_batches_tracked"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer4.0.bn1.running_mean"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer4.0.bn1.running_var"
+  }
+  initializer {
+      dims: 256
+      data_type: 1
+      name: "layer4.0.bn1.weight"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.0.bn2.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer4.0.bn2.num_batches_tracked"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.0.bn2.running_mean"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.0.bn2.running_var"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.0.bn2.weight"
+  }
+  initializer {
+      dims: 256
+      dims: 256
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer4.0.conv1.weight"
+  }
+  initializer {
+      dims: 512
+      dims: 256
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer4.0.conv2.weight"
+  }
+  initializer {
+      dims: 512
+      dims: 256
+      dims: 1
+      dims: 1
+      data_type: 1
+      name: "layer4.0.downsample.0.weight"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.0.downsample.1.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer4.0.downsample.1.num_batches_tracked"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.0.downsample.1.running_mean"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.0.downsample.1.running_var"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.0.downsample.1.weight"
+  }
+  initializer {
+      dims: 1
+      data_type: 1
+      name: "layer4.0.prelu.weight"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.1.bn0.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer4.1.bn0.num_batches_tracked"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.1.bn0.running_mean"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.1.bn0.running_var"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.1.bn0.weight"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.1.bn1.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer4.1.bn1.num_batches_tracked"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.1.bn1.running_mean"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.1.bn1.running_var"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.1.bn1.weight"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.1.bn2.bias"
+  }
+  initializer {
+      data_type: 7
+      name: "layer4.1.bn2.num_batches_tracked"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.1.bn2.running_mean"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.1.bn2.running_var"
+  }
+  initializer {
+      dims: 512
+      data_type: 1
+      name: "layer4.1.bn2.weight"
+  }
+  initializer {
+      dims: 512
+      dims: 512
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer4.1.conv1.weight"
+  }
+  initializer {
+      dims: 512
+      dims: 512
+      dims: 3
+      dims: 3
+      data_type: 1
+      name: "layer4.1.conv2.weight"
+  }
+  initializer {
+      dims: 1
+      data_type: 1
+      name: "layer4.1.prelu.weight"
+  }
+  initializer {
+      dims: 1
+      data_type: 1
+      name: "prelu.weight"
+  }
+  input {
+    name: "input.1"
+    type {
+      tensor_type {
+        elem_type: 1
+        shape {
+          dim {
+            dim_value: 4
+          }
+          dim {
+            dim_value: 1
+          }
+          dim {
+            dim_value: 128
+          }
+          dim {
+            dim_value: 128
+          }
+        }
+      }
+    }
+  }
+  output {
+    name: "285"
+    type {
+      tensor_type {
+        elem_type: 1
+        shape {
+          dim {
+            dim_value: 4
+          }
+          dim {
+            dim_value: 512
+          }
+        }
+      }
+    }
+  }
+}
+opset_import {
+  version: 10
+}
